@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soft - Química & Biologia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Tema Química - Kawaii */
+        body.quimica {
+            background: linear-gradient(45deg, #ffb3d9, #d9b3ff, #b3d9ff, #ffb3e6);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            color: #5a4fcf;
+        }
+
+        /* Tema Biologia - Dark */
+        body.biologia {
+            background: linear-gradient(135deg, #2d2d2d, #1a1a1a, #404040, #333333);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            color: #e0e0e0;
+        }
+
+        /* Tema padrão - Home */
+        body.home {
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
+            background-size: 400% 400%;
+            animation: gradientShift 6s ease infinite;
+            color: #333;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Header */
+        header {
+            padding: 1rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .quimica header {
+            background: rgba(255, 182, 193, 0.3);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+        }
+
+        .biologia header {
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .home header {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .quimica h1 {
+            color: #ff69b4;
+            filter: drop-shadow(0 0 10px #ffb3d9);
+        }
+
+        .biologia h1 {
+            color: #00ff88;
+            filter: drop-shadow(0 0 10px #00ff88);
+        }
+
+        /* Navegação */
+        nav {
+            margin: 1rem 0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            transform: translateY(0);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Botões Química */
+        .quimica .nav-btn {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            color: #d63384;
+            border: 2px solid #ffb3d9;
+        }
+
+        .quimica .nav-btn:hover {
+            background: linear-gradient(45deg, #fecfef, #ffd1dc);
+        }
+
+        /* Botões Biologia */
+        .biologia .nav-btn {
+            background: linear-gradient(45deg, #434343, #000000);
+            color: #00ff88;
+            border: 2px solid #666;
+        }
+
+        .biologia .nav-btn:hover {
+            background: linear-gradient(45deg, #000000, #434343);
+            color: #33ff99;
+        }
+
+        /* Botões Home */
+        .home .nav-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .home .nav-btn:hover {
+            background: linear-gradient(45deg, #764ba2, #667eea);
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .content {
+            backdrop-filter: blur(15px);
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .quimica .content {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(255, 182, 193, 0.5);
+        }
+
+        .biologia .content {
+            background: rgba(20, 20, 20, 0.8);
+            border: 2px solid rgba(100, 100, 100, 0.5);
+        }
+
+        .home .content {
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Cards para seções */
+        .section-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .quimica .card {
+            background: rgba(255, 240, 245, 0.9);
+            border: 2px solid #ffb3d9;
+        }
+
+        .biologia .card {
+            background: rgba(40, 40, 40, 0.9);
+            border: 2px solid #666;
+        }
+
+        /* Simulados */
+        .quiz {
+            margin: 2rem 0;
+        }
+
+        .question {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .quimica .question {
+            background: rgba(255, 240, 245, 0.8);
+            border-left: 4px solid #ff69b4;
+        }
+
+        .biologia .question {
+            background: rgba(40, 40, 40, 0.8);
+            border-left: 4px solid #00ff88;
+        }
+
+        .options {
+            margin: 1rem 0;
+        }
+
+        .option {
+            display: block;
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .quimica .option:hover {
+            background: rgba(255, 182, 193, 0.3);
+        }
+
+        .biologia .option:hover {
+            background: rgba(100, 100, 100, 0.3);
+        }
+
+        .answer {
+            margin: 1rem 0;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .quimica .answer {
+            background: rgba(255, 182, 193, 0.4);
+            border: 1px solid #ff69b4;
+            color: #d63384;
+        }
+
+        .biologia .answer {
+            background: rgba(0, 255, 136, 0.2);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 200px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Kawaii elementos para química */
+        .quimica .emoji {
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Dark elementos para biologia */
+        .biologia .glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #00ff88; }
+            to { text-shadow: 0 0 20px #00ff88, 0 0 30px #00ff88; }
+        }
+    </style>
+</head>
+<body class="home" id="body">
+    <header>
+        <h1>🌸 Soft - Educação Divertida 🌸</h1>
+        <nav>
+            <div class="nav-buttons">
+                <a href="#" class="nav-btn" onclick="showHome()">🏠 Home</a>
+                <a href="#" class="nav-btn" onclick="showQuimica()">🧪 Química</a>
+                <a href="#" class="nav-btn" onclick="showBiologia()">🧬 Biologia</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- HOME -->
+        <div id="home" class="content">
+            <h2 style="text-align: center; margin-bottom: 2rem;">Bem-vindos ao Soft! 💖</h2>
+            <div class="section-cards">
+                <div class="card">
+                    <h3>🧪 Química Kawaii</h3>
+                    <p>Explore o mundo colorido da química com uma pegada super fofa! Ácidos, bases, sais e muito mais em um ambiente cheio de cor e alegria! 🌈✨</p>
+                    <a href="#" class="nav-btn" onclick="showQuimica()" style="margin-top: 1rem;">Entrar</a>
+                </div>
+                <div class="card">
+                    <h3>🧬 Biologia Dark</h3>
+                    <p>Mergulhe nos mistérios da vida com um visual mais sério e elegante. DNA, RNA, mitose e os segredos da biologia molecular! 🖤⚗️</p>
+                    <a href="#" class="nav-btn" onclick="showBiologia()" style="margin-top: 1rem;">Entrar</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUÍMICA -->
+        <div id="quimica" class="content" style="display: none;">
+            <div id="quimica-home">
+                <h2 style="text-align: center;">🌸 Química Kawaii 🌸</h2>
+                <div class="nav-buttons" style="margin: 2rem 0;">
+                    <a href="#" class="nav-btn" onclick="showQuimicaTopic('acidos')">🍋 Ácidos</a>
+                    <a href="#" class="nav-btn" onclick="showQuimicaTopic('bases')">🧼 Bases</a>
+                    <a href="#" class="nav-btn" onclick="showQuimicaTopic('sais')">🧂 Sais</a>
+                    <a href="#" class="nav-btn" onclick="showQuimicaTopic('indicadores')">🌈 Indicadores</a>
+                    <a href="#" class="nav-btn" onclick="showQuimicaTopic('simulado')">📝 Simulado</a>
+                </div>
+                <div style="text-align: center; font-size: 1.2rem;">
+                    <span class="emoji">🧪</span> Escolha um tópico para começar! <span class="emoji">✨</span>
+                </div>
+            </div>
+
+            <!-- Ácidos -->
+            <div id="acidos" style="display: none;">
+                <h2>🍋 Ácidos - Os Azedinhoes! 🍋</h2>
+                <p><span class="emoji">🥒</span> Os ácidos são substâncias que têm a capacidade de liberar íons H⁺ (prótons) em solução aquosa! Eles são super importantes na química!</p>
+                
+                <h3>✨ Características dos Ácidos:</h3>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li>🍋 Têm sabor azedo (mas nunca provem!)</li>
+                    <li>🔴 Deixam o papel tornassol vermelho</li>
+                    <li>⚡ Conduzem eletricidade</li>
+                    <li>🧪 Reagem com metais liberando H₂</li>
+                </ul>
+
+                <h3>💖 Exemplos Fofinhos:</h3>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li>🍋 HCl - Ácido clorídrico (no nosso estômago!)</li>
+                    <li>🍊 H₂SO₄ - Ácido sulfúrico (muito forte!)</li>
+                    <li>🥤 H₃PO₄ - Ácido fosfórico (nos refrigerantes!)</li>
+                </ul>
+            </div>
+
+            <!-- Bases -->
+            <div id="bases" style="display: none;">
+                <h2>🧼 Bases - As Amigáveis! 🧼</h2>
+                <p><span class="emoji">🧽</span> As bases são substâncias que liberam íons OH⁻ (hidroxila) em solução aquosa ou recebem prótons H⁺!</p>
+                
+                <h3>✨ Características das Bases:</h3>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li>🧼 Têm sabor amargo (mas não provem!)</li>
+                    <li>🔵 Deixam o papel tornassol azul</li>
+                    <li>🤲 São escorregadias ao toque</li>
+                    <li>⚡ Conduzem eletricidade</li>
+                </ul>
+
+                <h3>💖 Exemplos Amigáveis:</h3>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li>🥛 NaOH - Hidróxido de sódio (soda cáustica)</li>
+                    <li>🦷 Ca(OH)₂ - Hidróxido de cálcio (cal hidratada)</li>
+                    <li>🧼 NH₄OH - Hidróxido de amônio (produtos de limpeza)</li>
+                </ul>
+            </div>
+
+            <!-- Sais -->
+            <div id="sais" style="display: none;">
+                <h2>🧂 Sais - Os Neutrinhos! 🧂</h2>
+                <p><span class="emoji">⚖️</span> Os sais são compostos iônicos formados pela reação entre um ácido e uma base! São os mediadores fofinhos!</p>
+                
+                <h3>✨ Como se formam:</h3>
+                <p style="margin: 1rem 0; text-align: center; font-size: 1.2rem;">
+                    🍋 Ácido + 🧼 Base → 🧂 Sal + 💧 Água
+                </p>
+
+                <h3>💖 Exemplos Deliciosos:</h3>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li>🧂 NaCl - Cloreto de sódio (sal de cozinha!)</li>
+                    <li>💎 CaCO₃ - Carbonato de cálcio (mármore!)</li>
+                    <li>🧊 NaHCO₃ - Bicarbonato de sódio (fermento!)</li>
+                </ul>
+
+                <h3>🌈 Propriedades:</h3>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li>💎 Formam cristais</li>
+                    <li>⚡ Conduzem eletricidade quando dissolvidos</li>
+                    <li>🌡️ Têm pontos de fusão altos</li>
+                </ul>
+            </div>
+
+            <!-- Indicadores -->
+            <div id="indicadores" style="display: none;">
+                <h2>🌈 Indicadores - Os Detetives Coloridos! 🌈</h2>
+                <p><span class="emoji">🔍</span> Os indicadores são substâncias que mudam de cor para mostrar se uma solução é ácida ou básica!</p>
+                
+                <h3>✨ Tipos de Indicadores:</h3>
+                <div style="margin: 1rem 0;">
+                    <h4>📜 Papel Tornassol:</h4>
+                    <ul style="margin: 0.5rem 0; padding-left: 2rem;">
+                        <li>🔴 Fica vermelho em ácidos</li>
+                        <li>🔵 Fica azul em bases</li>
+                    </ul>
+                </div>
+
+                <div style="margin: 1rem 0;">
+                    <h4>🌸 Fenolftaleína:</h4>
+                    <ul style="margin: 0.5rem 0; padding-left: 2rem;">
+                        <li>⚪ Incolor em ácidos</li>
+                        <li>💖 Rosa em bases</li>
+                    </ul>
+                </div>
+
+                <h3>💖 Indicadores Naturais:</h3>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li>🌺 Extrato de repolho roxo</li>
+                    <li>🌹 Pétalas de rosa vermelha</li>
+                    <li>🧅 Casca de cebola roxa</li>
+                </ul>
+
+                <p><span class="emoji">🧪</span> Experimente fazer indicadores caseiros com pétalas de flores! Super divertido!</p>
+            </div>
+
+            <!-- Simulado Química -->
+            <div id="simulado-quimica" style="display: none;">
+                <h2>📝 Simulado de Química Kawaii! 📝</h2>
+                <div class="quiz">
+                    <div class="question">
+                        <h3>1. <span class="emoji">🍋</span> Qual é a principal característica dos ácidos?</h3>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q1"> a) Liberam íons OH⁻</label>
+                            <label class="option"><input type="radio" name="q1"> b) Liberam íons H⁺</label>
+                            <label class="option"><input type="radio" name="q1"> c) Não conduzem eletricidade</label>
+                            <label class="option"><input type="radio" name="q1"> d) São sempre doces</label>
+                        </div>
+                        <div class="answer">
+                            <strong>Resposta:</strong> b) Liberam íons H⁺ - Os ácidos são caracterizados por liberarem prótons!
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>2. <span class="emoji">🧼</span> O que acontece com o papel tornassol em uma base?</h3>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q2"> a) Fica vermelho</label>
+                            <label class="option"><input type="radio" name="q2"> b) Fica azul</label>
+                            <label class="option"><input type="radio" name="q2"> c) Fica verde</label>
+                            <label class="option"><input type="radio" name="q2"> d) Não muda</label>
+                        </div>
+                        <div class="answer">
+                            <strong>Resposta:</strong> b) Fica azul - As bases deixam o papel tornassol azul!
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>3. <span class="emoji">🧂</span> Como se forma um sal?</h3>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q3"> a) Ácido + Ácido</label>
+                            <label class="option"><input type="radio" name="q3"> b) Base + Base</label>
+                            <label class="option"><input type="radio" name="q3"> c) Ácido + Base</label>
+                            <label class="option"><input type="radio" name="q3"> d) Apenas com água</label>
+                        </div>
+                        <div class="answer">
+                            <strong>Resposta:</strong> c) Ácido + Base - A reação de neutralização forma sal e água!
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>4. <span class="emoji">🌸</span> A fenolftaleína fica rosa em:</h3>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q4"> a) Ácidos</label>
+                            <label class="option"><input type="radio" name="q4"> b) Bases</label>
+                            <label class="option"><input type="radio" name="q4"> c) Sais</label>
+                            <label class="option"><input type="radio" name="q4"> d) Água pura</label>
+                        </div>
+                        <div class="answer">
+                            <strong>Resposta:</strong> b) Bases - A fenolftaleína é incolor em ácidos e rosa em bases!
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>5. <span class="emoji">💧</span> Qual é a fórmula do ácido clorídrico?</h3>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q5"> a) H₂SO₄</label>
+                            <label class="option"><input type="radio" name="q5"> b) HNO₃</label>
+                            <label class="option"><input type="radio" name="q5"> c) HCl</label>
+                            <label class="option"><input type="radio" name="q5"> d) H₃PO₄</label>
+                        </div>
+                        <div class="answer">
+                            <strong>Resposta:</strong> c) HCl - Ácido clorídrico, presente no suco gástrico!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BIOLOGIA -->
+        <div id="biologia" class="content" style="display: none;">
+            <div id="biologia-home">
+                <h2 style="text-align: center;" class="glow">🧬 Biologia Dark 🧬</h2>
+                <div class="nav-buttons" style="margin: 2rem 0;">
+                    <a href="#" class="nav-btn" onclick="showBiologiaTopic('mitose')">🔬 Mitose</a>
+                    <a href="#" class="nav-btn" onclick="showBiologiaTopic('acidos-nucleicos')">🧬 Ácidos Nucleicos</a>
+                    <a href="#" class="nav-btn" onclick="showBiologiaTopic('simulado')">📋 Simulado</a>
+                </div>
+                <div style="text-align: center; font-size: 1.2rem;" class="glow">
+                    ⚗️ Explore os mistérios da vida molecular ⚗️
+                </div>
+            </div>
+
+            <!-- Mitose -->
+            <div id="mitose" style="display: none;">
+                <h2 class="glow">🔬 Mitose - A Divisão da Vida</h2>
+                <p>A mitose é o processo pelo qual uma célula eucarionte divide seu núcleo, resultando em duas células filhas geneticamente idênticas à célula mãe.</p>
+                
+                <h3 class="glow">⚡ Fases da Mitose:</h3>
+                
+                <div style="margin: 1.5rem 0;">
+                    <h4 class="glow">🌑 Prófase:</h4>
+                    <ul style="margin: 0.5rem 0; padding-left: 2rem;">
+                        <li>Os cromossomos se condensam e tornam-se visíveis</li>
+                        <li>O envelope nuclear começa a se desintegrar</li>
+                        <li>Os centrossomos migram para polos opostos</li>
+                        <li>Forma-se o fuso mitótico</li>
+                    </ul>
+                </div>
+
+                <div style="margin: 1.5rem 0;">
+                    <h4 class="glow">🌘 Metáfase:</h4>
+                    <ul style="margin: 0.5rem 0; padding-left: 2rem;">
+                        <li>Os cromossomos se alinham na placa equatorial</li>
+                        <li>Cada cromossomo está ligado ao fuso por ambos os cinetócoros</li>
+                        <li>É o ponto de verificação do fuso</li>
+                    </ul>
+                </div>
+
+                <div style="margin: 1.5rem 0;">
+                    <h4 class="glow">🌗 Anáfase:</h4>
+                    <ul style="margin: 0.5rem 0; padding-left: 2rem;">
+                        <li>As cromátides irmãs se separam</li>
+                        <li>Movem-se para polos opostos da célula</li>
+                        <li>A célula se alonga</li>
+                    </ul>
+                </div>
+
+                <div style="margin: 1.5rem 0;">
+                    <h4 class="glow">🌕 Telófase:</h4>
+                    <ul style="margin: 0.5rem 0; padding-left: 2rem;">
+                        <li>Os cromossomos se descondensam</li>
+                        <li>O envelope nuclear se reconstitui</li>
+                        <li>O fuso mitótico se desintegra</li>
+                        <li>Ocorre a citocinese</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Ácidos Nucleicos -->
+            <div id="acidos-nucleicos" style="display: none;">
+                <h2 class="glow">🧬 Ácidos Nucleicos - Os Códigos da Vida</h2>
+                <p>Os ácidos nucleicos são macromoléculas responsáveis pelo armazenamento e transmissão da informação genética.</p>
+                
+                <h3 class="glow">💀 DNA - Ácido Desoxirribonucleico:</h3>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li><strong>Estrutura:</strong> Dupla hélice antiparalela</li>
+                    <li><strong>Açúcar:</strong> Desoxirribose</li>
+                    <li><strong>Bases:</strong> Adenina, Timina, Guanina, Citosina</li>
+                    <li><strong>Função:</strong> Armazenar informação genética</li>
+                    <li><strong>Localização:</strong> Núcleo, mitocôndrias, cloroplastos</li>
+                </ul>
+
+                <h3 class="glow">⚡ RNA - Ácido Ribonucleico:</h3>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li><strong>Estrutura:</strong> Fita simples</li>
+                    <li><strong>Açúcar:</strong> Ribose</li>
+                    <li><strong>Bases:</strong> Adenina, Uracila, Guanina, Citosina</li>
+                    <li><strong>Função:</strong> Síntese de proteínas</li>
+                    <li><strong>Tipos:</strong> mRNA, tRNA, rRNA</li>
+                </ul>
+
+                <h3 class="glow">🔗 Principais Diferenças:</h3>
+                <div style="margin: 1rem 0;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0;">
+                        <div style="background: rgba(60,60,60,0.8); padding: 1rem; border-radius: 10px;">
+                            <h4 class="glow">DNA</h4>
+                            <ul style="padding-left: 1.5rem;">
+                                <li>Dupla fita</li>
+                                <li>Desoxirribose</li>
+                                <li>Timina presente</li>
+                                <li>Mais estável</li>
+                            </ul>
+                        </div>
+                        <div style="background: rgba(60,60,60,0.8); padding: 1rem; border-radius: 10px;">
+                            <h4 class="glow">RNA</h4>
+                            <ul style="padding-left: 1.5rem;">
+                                <li>Fita simples</li>
+                                <li>Ribose</li>
+                                <li>Uracila presente</li>
+                                <li>Menos estável</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulado Biologia -->
+            <div id="simulado-biologia" style="display: none;">
+                <h2 class="glow">📋 Simulado de Biologia Dark</h2>
+                <div class="quiz">
+                    <div class="question">
+                        <h3>1. ⚡ Em qual fase da mitose os cromossomos se alinham na placa equatorial?</h3>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q1b"> a) Prófase</label>
+                            <label class="option"><input type="radio" name="q1b"> b) Metáfase</label>
+                            <label class="option"><input type="radio" name="q1b"> c) Anáfase</label>
+                            <label class="option"><input type="radio" name="q1b"> d) Telófase</label>
+                        </div>
+                        <div class="answer">
+                            <strong>Resposta:</strong> b) Metáfase - Os cromossomos se alinham no centro da célula.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>2. 🧬 Qual base nitrogenada está presente no RNA mas não no DNA?</h3>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q2b"> a) Adenina</label>
+                            <label class="option"><input type="radio" name="q2b"> b) Timina</label>
+                            <label class="option"><input type="radio" name="q2b"> c) Uracila</label>
+                            <label class="option"><input type="radio" name="q2b"> d) Guanina</label>
+                        </div>
+                        <div class="answer">
+                            <strong>Resposta:</strong> c) Uracila - O RNA contém uracila em vez de timina.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>3. 💀 O açúcar presente no DNA é:</h3>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q3b"> a) Ribose</label>
+                            <label class="option"><input type="radio" name="q3b"> b) Desoxirribose</label>
+                            <label class="option"><input type="radio" name="q3b"> c) Glicose</label>
+                            <label class="option"><input type="radio" name="q3b"> d) Frutose</label>
+                        </div>
+                        <div class="answer">
+                            <strong>Resposta:</strong> b) Desoxirribose - O DNA contém desoxirribose, que não possui um grupo OH no carbono 2'.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>4. 🔬 Durante a anáfase da mitose:</h3>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q4b"> a) Os cromossomos se condensam</label>
+                            <label class="option"><input type="radio" name="q4b"> b) As cromátides irmãs se separam</label>
+                            <label class="option"><input type="radio" name="q4b"> c) O envelope nuclear se forma</label>
+                            <label class="option"><input type="radio" name="q4b"> d) Os cromossomos se alinham</label>
+                        </div>
+                        <div class="answer">
+                            <strong>Resposta:</strong> b) As cromátides irmãs se separam - Na anáfase ocorre a separação das cromátides.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>5. ⚗️ A principal função do DNA é:</h3>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q5b"> a) Catalisar reações</label>
+                            <label class="option"><input type="radio" name="q5b"> b) Armazenar energia</label>
+                            <label class="option"><input type="radio" name="q5b"> c) Armazenar informação genética</label>
+                            <label class="option"><input type="radio" name="q5b"> d) Formar membranas</label>
+                        </div>
+                        <div class="answer">
+                            <strong>Resposta:</strong> c) Armazenar informação genética - O DNA é o repositório da informação hereditária.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Controle de navegação
+        function showHome() {
+            hideAllSections();
+            document.getElementById('home').style.display = 'block';
+            document.getElementById('body').className = 'home';
+        }
+
+        function showQuimica() {
+            hideAllSections();
+            hideAllQuimicaTopics();
+            document.getElementById('quimica').style.display = 'block';
+            document.getElementById('quimica-home').style.display = 'block';
+            document.getElementById('body').className = 'quimica';
+        }
+
+        function showBiologia() {
+            hideAllSections();
+            hideAllBiologiaTopics();
+            document.getElementById('biologia').style.display = 'block';
+            document.getElementById('biologia-home').style.display = 'block';
+            document.getElementById('body').className = 'biologia';
+        }
+
+        function showQuimicaTopic(topic) {
+            hideAllQuimicaTopics();
+            if (topic === 'simulado') {
+                document.getElementById('simulado-quimica').style.display = 'block';
+            } else {
+                document.getElementById(topic).style.display = 'block';
+            }
+        }
+
+        function showBiologiaTopic(topic) {
+            hideAllBiologiaTopics();
+            if (topic === 'simulado') {
+                document.getElementById('simulado-biologia').style.display = 'block';
+            } else {
+                document.getElementById(topic).style.display = 'block';
+            }
+        }
+
+        function hideAllSections() {
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('quimica').style.display = 'none';
+            document.getElementById('biologia').style.display = 'none';
+        }
+
+        function hideAllQuimicaTopics() {
+            document.getElementById('quimica-home').style.display = 'none';
+            document.getElementById('acidos').style.display = 'none';
+            document.getElementById('bases').style.display = 'none';
+            document.getElementById('sais').style.display = 'none';
+            document.getElementById('indicadores').style.display = 'none';
+            document.getElementById('simulado-quimica').style.display = 'none';
+        }
+
+        function hideAllBiologiaTopics() {
+            document.getElementById('biologia-home').style.display = 'none';
+            document.getElementById('mitose').style.display = 'none';
+            document.getElementById('acidos-nucleicos').style.display = 'none';
+            document.getElementById('simulado-biologia').style.display = 'none';
+        }
+
+        // Adicionar efeitos de hover aos botões
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.05)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Adicionar efeito de clique
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'translateY(0) scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-3px) scale(1.05)';
+                    }, 150);
+                });
+            });
+        });
+
+        // Efeitos de partículas para química (kawaii)
+        function createKawaiiParticles() {
+            if (document.getElementById('body').className !== 'quimica') return;
+            
+            const particles = ['✨', '💖', '🌸', '🦄', '🌈', '💫'];
+            const particle = document.createElement('div');
+            particle.innerHTML = particles[Math.floor(Math.random() * particles.length)];
+            particle.style.position = 'fixed';
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.top = '-20px';
+            particle.style.fontSize = '20px';
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '1000';
+            particle.style.animation = 'fall 3s linear forwards';
+            
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 3000);
+        }
+
+        // Efeitos de partículas para biologia (dark)
+        function createDarkParticles() {
+            if (document.getElementById('body').className !== 'biologia') return;
+            
+            const particles = ['⚗️', '🧬', '💀', '⚡', '🔬', '🧪'];
+            const particle = document.createElement('div');
+            particle.innerHTML = particles[Math.floor(Math.random() * particles.length)];
+            particle.style.position = 'fixed';
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.top = '-20px';
+            particle.style.fontSize = '20px';
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '1000';
+            particle.style.color = '#00ff88';
+            particle.style.textShadow = '0 0 10px #00ff88';
+            particle.style.animation = 'fall 4s linear forwards';
+            
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 4000);
+        }
+
+        // CSS para animação de queda
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(${window.innerHeight + 20}px) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Iniciar efeitos de partículas
+        setInterval(() => {
+            if (document.getElementById('body').className === 'quimica') {
+                createKawaiiParticles();
+            } else if (document.getElementById('body').className === 'biologia') {
+                createDarkParticles();
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
